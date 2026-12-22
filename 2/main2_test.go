@@ -48,7 +48,7 @@ func TestRemoveElement(t *testing.T) {
 	buffSl := []int{5, 14, 3, 2, 3}
 	got, err := removeElement(buffSl, 2)
 	want := []int{5, 14, 2, 3}
-	if !slices.Equal(got, want) || err == nil {
+	if !slices.Equal(got, want) || err != nil {
 		t.Errorf("получили %v, необходимо %v", got, want)
 	}
 

@@ -6,8 +6,14 @@ import (
 )
 
 func diffSlices(slice1 []string, slice2 []string) []string {
+	exclude := make(map[string]struct{}, len(slice2))
+	for _, item := range slice2 {
+		exclude[item] = struct{}{}
+	}
+
 	return slices.DeleteFunc(slices.Clone(slice1), func(val string) bool {
-		return slices.Contains(slice2, val)
+		_, found := exclude[val]
+		return found
 	})
 }
 
